@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoEnpurrtainment — A Guided Tour of the Cat Streamer House</title>
+<meta name="description" content="Pilot takes care of the house while you're away. A guided tour of Tank, the Pilots, Kevin and Ekko, and the Cat Streamer House at 910 Hanson. A CS 620 project for Mortar.pg.">
+<style>
+  :root{
+    --black:#04070a; --panel:#0a1116; --panel2:#0d171d;
+    --white:#f4f7f7; --muted:#9fb3b8;
+    --teal:#3fd8c7; --teal-dim:#1f8f83; --teal-soft:rgba(63,216,199,.14);
+    --line:rgba(63,216,199,.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--black); color:var(--white); font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height:1.6; overflow-x:hidden}
+  #stars{position:fixed; inset:0; z-index:0; pointer-events:none}
+  main, footer{position:relative; z-index:1}
+  a{color:var(--teal)}
+  em.purr{color:var(--teal); font-style:italic}
+
+  /* ---------- Landing ---------- */
+  .landing{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1rem;
+    background:radial-gradient(ellipse at 50% 38%, rgba(63,216,199,.10), transparent 55%)}
+  .landing img{width:min(880px,92vw); height:auto; filter:drop-shadow(0 0 34px rgba(63,216,199,.22))}
+  .landing .verbiage{margin-top:1.6rem; font-size:clamp(1.15rem,2.6vw,1.7rem); font-weight:600; letter-spacing:.01em}
+  .landing .verbiage em{color:var(--teal)}
+  .landing .sub{margin-top:.55rem; color:var(--muted); max-width:640px; font-size:clamp(.95rem,2vw,1.08rem)}
+  .scroll-cue{margin-top:3rem; color:var(--teal); text-decoration:none; font-size:.85rem; letter-spacing:.35em; text-transform:uppercase; animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  /* ---------- Chapter tiles (the glance) ---------- */
+  .glance{max-width:1140px; margin:0 auto; padding:4.5rem 1.2rem 1rem}
+  .glance h2, .chapter-head h2{font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.2}
+  .glance .lede{color:var(--muted); margin-top:.5rem; max-width:760px}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-top:1.8rem}
+  .tile{display:block; text-decoration:none; color:var(--white); background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.3rem; transition:border-color .25s, transform .25s, box-shadow .25s}
+  .tile:hover{border-color:var(--teal); transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.45), 0 0 0 1px var(--teal-soft)}
+  .tile .stop{color:var(--teal); font-size:.75rem; letter-spacing:.3em; text-transform:uppercase}
+  .tile h3{font-size:1.3rem; margin:.35rem 0 .3rem}
+  .tile p{color:var(--muted); font-size:.95rem}
+  .tile .chore{display:inline-block; margin-top:.7rem; font-size:.78rem; color:var(--teal); border:1px solid var(--line); border-radius:999px; padding:.15rem .65rem}
+
+  /* ---------- Chapters & verses ---------- */
+  .chapter{max-width:1140px; margin:0 auto; padding:3.8rem 1.2rem .5rem}
+  .chapter-head .stop{color:var(--teal); font-size:.78rem; letter-spacing:.3em; text-transform:uppercase}
+  .chapter-head p{color:var(--muted); margin-top:.5rem; max-width:800px}
+  .verses{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:1.6rem}
+  details.verse{background:var(--panel); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:1rem 1.15rem; transition:border-color .25s}
+  details.verse[open]{border-color:var(--line); background:var(--panel2)}
+  details.verse summary{cursor:pointer; font-weight:700; font-size:1.05rem; list-style:none}
+  details.verse summary::-webkit-details-marker{display:none}
+  details.verse summary::after{content:"+"; float:right; color:var(--teal); font-weight:400}
+  details.verse[open] summary::after{content:"–"}
+  details.verse .body{margin-top:.6rem; color:#d7e2e4; font-size:.96rem}
+  details.verse .body ul{margin:.4rem 0 .4rem 1.15rem}
+  .why{margin-top:.8rem; border-top:1px dashed rgba(63,216,199,.3); padding-top:.6rem; font-size:.85rem; color:var(--muted)}
+  .why b{color:var(--teal); font-weight:600}
+  .why a{text-decoration:none; border-bottom:1px dotted var(--teal-dim)}
+  .next-stop{display:inline-block; margin-top:1.8rem; color:var(--teal); text-decoration:none; letter-spacing:.18em; text-transform:uppercase; font-size:.82rem}
+  .next-stop:hover{text-decoration:underline}
+
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-top:1.6rem}
+  .kpi{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1.1rem; text-align:center}
+  .kpi .num{font-size:2rem; font-weight:800; color:var(--teal)}
+  .kpi .lbl{color:var(--muted); font-size:.88rem}
+  table{width:100%; border-collapse:collapse; margin-top:.6rem; font-size:.94rem}
+  th,td{border-bottom:1px solid rgba(255,255,255,.1); padding:.5rem .6rem; text-align:left}
+  th{color:var(--teal); font-weight:600}
+  .timeline{margin-top:1rem; border-left:2px solid var(--teal-dim); padding-left:1.2rem}
+  .timeline div{margin-bottom:1rem}
+  .timeline .when{color:var(--teal); font-size:.85rem; letter-spacing:.12em; text-transform:uppercase}
+  blockquote{border-left:3px solid var(--teal); padding:.4rem 0 .4rem 1rem; margin:1.2rem 0; font-size:clamp(1.1rem,2.4vw,1.4rem); font-style:italic; color:#eaf6f4; max-width:820px}
+  footer{max-width:1140px; margin:4rem auto 0; padding:2rem 1.2rem 3rem; border-top:1px solid rgba(255,255,255,.1); color:var(--muted); font-size:.92rem}
+  .tag{display:inline-block; border:1px solid var(--line); color:var(--teal); border-radius:999px; padding:.1rem .6rem; font-size:.78rem; margin-right:.4rem}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main>
+
+  <!-- ============ LANDING ============ -->
+  <section class="landing">
+    <img src="assets/logo.png" alt="AutoEnpurrtainment logo: the word AutoEnpurrtainment with purr in teal italics, over Kevin and Ekko, Mortar.pg">
+    <p class="verbiage">Pilot takes care of the house <em>while you&rsquo;re away.</em></p>
+    <p class="sub">A guided tour of the Cat Streamer House, its brain Tank, the Pilots who follow the cats, and the two cats who run the show. This is a house learning to look after itself, and a robot learning to see itself.</p>
+    <a class="scroll-cue" href="#tour">Begin the tour &#8595;</a>
+  </section>
+
+  <!-- ============ AT A GLANCE: CHAPTER TILES ============ -->
+  <section class="glance reveal" id="tour">
+    <h2>The tour, at a glance</h2>
+    <p class="lede">Six stops. Each stop is a chapter; inside each chapter, tap a verse to open it. Every verse carries its references, so you can see why it earned its place on the tour. The question the whole tour is testing: can the chores retire, or, at the very least, can every reminder finally live in one place?</p>
+    <div class="tiles">
+      <a class="tile" href="#ch-house"><span class="stop">Stop 1 &middot; Chapter</span><h3>The House</h3><p>910 Hanson, the Crazy Cat streamer house. Streamers work here; the cats live like they own it, because they do.</p><span class="chore">Tests: a house that hosts itself</span></a>
+      <a class="tile" href="#ch-cats"><span class="stop">Stop 2 &middot; Chapter</span><h3>The Cats</h3><p>Kevin the Jinx and Ekko, the stars. Feeders, fountain, litter box, and cameras all exist for them.</p><span class="chore">Tests: pet care without the nagging</span></a>
+      <a class="tile" href="#ch-tank"><span class="stop">Stop 3 &middot; Chapter</span><h3>Tank</h3><p>The brain of the house, on its own PC, on the same LAN. Local first, so the house thinks for itself.</p><span class="chore">Tests: one mind for the whole house</span></a>
+      <a class="tile" href="#ch-pilots"><span class="stop">Stop 4 &middot; Chapter</span><h3>The Pilots</h3><p>A Pilot rides with each house. The Pilots follow the cats, watch the doors, and report back to Tank.</p><span class="chore">Tests: eyes on the cats, always</span></a>
+      <a class="tile" href="#ch-stream"><span class="stop">Stop 5 &middot; Chapter</span><h3>The Stream</h3><p>AutoEn<em class="purr">purr</em>tainment. The game is the wallpaper; the cat stream plays over it, and Tank narrates.</p><span class="chore">Tests: a show that runs itself</span></a>
+      <a class="tile" href="#ch-mirror"><span class="stop">Stop 6 &middot; Chapter</span><h3>The Mirror &middot; CS 620</h3><p>The data chapter. Real logs, a real failure, and honest models: this is how the robot visualizes itself.</p><span class="chore">Tests: failure, predicted before it bites</span></a>
+    </div>
+    <blockquote>&ldquo;I&rsquo;m human, and I&rsquo;m trying to relate to a robot, so the robot can visualize itself.&rdquo;</blockquote>
+    <p style="color:var(--muted); max-width:800px">That is the heart of this site. Pierce builds the mirror; Tank looks into it. Everything on the tour, from a litter box alert to a failure forecast, is one more pixel of the robot&rsquo;s picture of itself.</p>
+  </section>
+
+  <!-- ============ CHAPTER 1: THE HOUSE ============ -->
+  <section class="chapter reveal" id="ch-house">
+    <div class="chapter-head"><span class="stop">Stop 1 of 6</span><h2>The House</h2>
+    <p>910 Hanson Drive, Newport News, Virginia. By day it is a home; on stream days it is the Crazy Cat streamer house, a studio where the audience comes to watch two cats live their lives.</p></div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: Two houses, one rhythm</summary><div class="body">
+        The streamers sleep at 774 Lucas Creek and work at 910 Hanson, about ten minutes apart, with two cars shuttling between them. Hanson is the work site: the stream, the studio, and the cats&rsquo; stage.
+        <div class="why"><b>Why this verse is here:</b> a house that takes care of itself starts with knowing what the house is <i>for</i>. Purpose before parts is the first level of the nested design model. <a href="https://doi.org/10.1109/TVCG.2009.111" target="_blank" rel="noopener">Munzner (2009), A Nested Model for Visualization Design and Validation</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: The Cattic, a hidden server room</summary><div class="body">
+        Above the house sits the cattic, part cat attic, part hidden server room. It holds the Home Assistant machine and the backups, the most valuable room in the house and the one guests never see.
+        <div class="why"><b>Why this verse is here:</b> processing at the edge of the home, not in a distant cloud, is what keeps the house fast, private, and working when the internet is not. <a href="https://doi.org/10.1109/JIOT.2016.2579198" target="_blank" rel="noopener">Shi et al. (2016), Edge Computing: Vision and Challenges</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: Devices on duty</summary><div class="body">
+        <ul>
+          <li>PETLIBRO feeders and water fountain: meals and water, with alerts</li>
+          <li>Neakasa litter box (the Neakasaurus): cleaned, logged, alerted</li>
+          <li>Tapo cameras and a eufy doorbell: eyes at the doors and the cat ramp</li>
+          <li>Home Assistant ties them together, and every alert lands in one place</li>
+        </ul>
+        <div class="why"><b>Why this verse is here:</b> field studies of real automated homes find the same blockers again and again: cost, inflexibility, and poor manageability. One place for every alert is the manageability fix. <a href="https://doi.org/10.1145/1978942.1979249" target="_blank" rel="noopener">Brush et al. (2011), Home Automation in the Wild</a></div>
+      </div></details>
+    </div>
+    <a class="next-stop" href="#ch-cats">Next stop: The Cats &#8594;</a>
+  </section>
+
+  <!-- ============ CHAPTER 2: THE CATS ============ -->
+  <section class="chapter reveal" id="ch-cats">
+    <div class="chapter-head"><span class="stop">Stop 2 of 6</span><h2>The Cats</h2>
+    <p>Every system in this house exists because of two residents. If an alert about them is missed, the house has failed at its only real job.</p></div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: Kevin the Jinx</summary><div class="body">
+        Male, black with a white chest and a white paw tip, long white whiskers, green-yellow eyes, close to 10 lbs. A noble adventurer in the stream&rsquo;s lore; in life, a professional napper.
+        <div class="why"><b>Why this verse is here:</b> the profile is written from markings a camera can actually check. A profile the mesh cannot verify is decoration, not data. On dashboards, the encoding has to match the task. <a href="https://doi.org/10.1109/TVCG.2018.2864903" target="_blank" rel="noopener">Sarikaya et al. (2019), What Do We Talk About When We Talk About Dashboards?</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: Ekko</summary><div class="body">
+        Female, solid black, yellow eyes, about 12 lbs, the bigger of the two. Playful, dramatic, and the stream&rsquo;s chaos engine.
+        <div class="why"><b>Why this verse is here:</b> two cats who look alike at a glance are the hard case for any tracking system, which is exactly why they anchor the tour: the system is designed against its hardest residents, not its easiest. Design studies are validated at the domain level first. <a href="https://doi.org/10.1109/TVCG.2009.111" target="_blank" rel="noopener">Munzner (2009)</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: Care, without the chores</summary><div class="body">
+        Food, water, and litter run on devices that report back: the feeder says who ate, the fountain says when it is low, the litter box says when it worked. Pierce&rsquo;s job shrinks from remembering to glancing.
+        <div class="why"><b>Why this verse is here:</b> people value smart homes for energy and everyday help, but fear losing autonomy and control over their data. Care that reports back, and stays local, answers both sides of that finding. <a href="https://doi.org/10.1016/j.enpol.2016.12.047" target="_blank" rel="noopener">Wilson, Hargreaves &amp; Hauxwell-Baldwin (2017), Benefits and Risks of Smart Home Technologies</a></div>
+      </div></details>
+    </div>
+    <a class="next-stop" href="#ch-tank">Next stop: Tank &#8594;</a>
+  </section>
+
+  <!-- ============ CHAPTER 3: TANK ============ -->
+  <section class="chapter reveal" id="ch-tank">
+    <div class="chapter-head"><span class="stop">Stop 3 of 6</span><h2>Tank</h2>
+    <p>Tank is the house&rsquo;s brain and the product at the center of Mortar.pg. Clank is Tank&rsquo;s pilot and caretaker, reporting to Pierce; the Pilots manage the houses; Tank holds it all together.</p></div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: Its own PC, the same LAN</summary><div class="body">
+        Tank manages from a separate PC on the same network, not from Pierce&rsquo;s gaming PC. The game machine stays pure game; Tank&rsquo;s thinking never competes with a stream for power, and a game crash never takes the house down with it.
+        <div class="why"><b>Why this verse is here:</b> local-first design keeps the primary copy of the house&rsquo;s data in the house, owned by the people who live there. <a href="https://doi.org/10.1145/3359591.3359737" target="_blank" rel="noopener">Kleppmann et al. (2019), Local-First Software</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: The chain of care</summary><div class="body">
+        Pierce decides. Clank commands the Pilots and takes care of Tank itself. The Pilots manage their houses. And the human&rsquo;s hands stay on the master switches: flush, reset, and master power always belong to the person, never the program.
+        <div class="why"><b>Why this verse is here:</b> trust is the gate for a house like this; a nationally representative survey found anxiety about incidents is a leading barrier to smart home adoption. Keeping the human on the master switch is a trust feature, not a limitation. <a href="https://doi.org/10.1371/journal.pone.0231615" target="_blank" rel="noopener">Cannizzaro et al. (2020), Trust in the Smart Home</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: One place for every reminder</summary><div class="body">
+        Feeder low, fountain low, litter box full, camera drifting, a relay down: instead of five apps nagging at once, every reminder lands in one place, in one voice. That is the floor this whole project has to clear, before any chore is allowed to retire.
+        <div class="why"><b>Why this verse is here:</b> novice self-trackers abandon systems that show abstract charts and offer no concrete suggestions. A reminder list that says what to do, in plain words, is the opposite failure mode. <a href="https://doi.org/10.1016/j.ijhcs.2016.05.006" target="_blank" rel="noopener">Rapp &amp; Cena (2016), Personal Informatics for Everyday Life</a></div>
+      </div></details>
+    </div>
+    <a class="next-stop" href="#ch-pilots">Next stop: The Pilots &#8594;</a>
+  </section>
+
+  <!-- ============ CHAPTER 4: THE PILOTS ============ -->
+  <section class="chapter reveal" id="ch-pilots">
+    <div class="chapter-head"><span class="stop">Stop 4 of 6</span><h2>The Pilots</h2>
+    <p>A Pilot is the per-house assistant that rides alongside its house, named for the pilot fish that ride with a shark. Pilot-C runs this house today; Pilot-Drill exists to rehearse disaster and prove the backups work.</p></div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: Three relays, three jobs</summary><div class="body">
+        <ul>
+          <li>Communications relay, port 19001: messages and alerts to Pierce</li>
+          <li>Home Assistant relay, port 19002: the bridge to the pet devices</li>
+          <li>File relay, port 19003: updates staged and checksum-verified against the master backup</li>
+        </ul>
+        Three separate services, so one failure does not take the others down with it.
+        <div class="why"><b>Why this verse is here:</b> separating services is what makes the failure data readable later; a system built in parts can be studied in parts. That separation is the project&rsquo;s first design decision, and it follows the dashboard pattern of grouping by task, not by tool. <a href="https://doi.org/10.1109/TVCG.2022.3209448" target="_blank" rel="noopener">Bach et al. (2023), Dashboard Design Patterns</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: The Pilots follow the cats</summary><div class="body">
+        The Pilots follow Kevin and Ekko through the house. Bluetooth beacons and chip readers at choke points (doors, feeders) say which cat was where, and when; that is the ground truth. Cameras add only the story: what the cats appear to be doing. The mesh tracks zero humans, only cats, ever. A cat&rsquo;s profile is verified when the system calls it right about 85% of the time or better; only then are its reference photos erased.
+        <div class="why"><b>Why this verse is here:</b> living with a household assistant is a negotiation, device by device and person by person; people accept help without granting access to everything. Tracking cats and never people is that negotiation, honored in the design. <a href="https://doi.org/10.1177/2053951719891748" target="_blank" rel="noopener">Pridmore &amp; Mols (2020), Personal Choices and Situated Data</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: Tank narrates the cats</summary><div class="body">
+        Because the Pilots always know where the cats are, Tank can tell their story: periodically on its own, and any time chat asks &ldquo;what are the cats up to?&rdquo; Kevin is asleep on the ramp. Ekko is watching birds. The narration is the mesh data, spoken out loud.
+        <div class="why"><b>Why this verse is here:</b> narration turns raw tracking into something a person can feel. An energy system that optimizes for resident satisfaction alongside efficiency, not savings alone, is the model: the house should feel cared for, not just measured. <a href="https://doi.org/10.1109/JIOT.2021.3104830" target="_blank" rel="noopener">Kwon, Lee &amp; Kim (2022), AI-Based Home Energy Management</a></div>
+      </div></details>
+    </div>
+    <a class="next-stop" href="#ch-stream">Next stop: The Stream &#8594;</a>
+  </section>
+
+  <!-- ============ CHAPTER 5: THE STREAM ============ -->
+  <section class="chapter reveal" id="ch-stream">
+    <div class="chapter-head"><span class="stop">Stop 5 of 6</span><h2>The Stream: AutoEn<em class="purr">purr</em>tainment</h2>
+    <p>Streams run Monday, Wednesday, and Friday, 9am to 1pm Eastern, starting January 1, 2027, on Twitch and YouTube as Pierce_G_. The cats are the show. Pierce sits and watches them along with everyone else.</p></div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: The game is the wallpaper</summary><div class="body">
+        Pierce streams games as the backdrop, the wallpaper, and the cat stream plays over it. His gameplay fills the wall; Kevin and Ekko, live on camera, are what the audience actually came to see.
+        <div class="why"><b>Why this verse is here:</b> small-channel viewers are the most socially motivated audience on Twitch; they come for community and each other, not spectacle. A calm game behind a living cat show is built for exactly that audience. <a href="https://doi.org/10.1016/j.chb.2018.02.013" target="_blank" rel="noopener">Hilvert-Bruce et al. (2018), Social Motivations of Live-Streaming Viewer Engagement</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: Tank works the stream</summary><div class="body">
+        <ul>
+          <li>Tank moderates chat: friendly to everyone, bots included; self-promotion is the line, and Tank flags it to Pierce, never bans on its own</li>
+          <li>Tank detects which game Pierce is playing and updates the stream title and category to match</li>
+          <li>Streamlabs lives on Tank&rsquo;s PC, next to the manager, so the gaming PC carries nothing but the game</li>
+          <li>Cat cameras must stay within 5 minutes of real time while live; drift beyond that is a high-priority alert</li>
+        </ul>
+        <div class="why"><b>Why this verse is here:</b> streamers manage audiences with real-time signals and volunteer labor; active moderation measurably raises participation and support. Tank is that labor, systematized. <a href="https://doi.org/10.1145/3391614.3393653" target="_blank" rel="noopener">Wohn &amp; Freeman (2020), Audience Management Practices of Live Streamers</a>; <a href="https://doi.org/10.1177/14614448211069996" target="_blank" rel="noopener">Wolff &amp; Shen (2024)</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: &ldquo;What are the cats up to?&rdquo;</summary><div class="body">
+        Any viewer can ask, any time. Tank answers from the Pilots&rsquo; record: who is where, since when, doing what. No guessing, no making it up: the answer is the data, narrated.
+        <div class="why"><b>Why this verse is here:</b> a dashboard earns its keep when a real question gets a real answer in seconds. That is the task test this project grades itself on: find the last event and its cause in under 30 seconds. <a href="https://doi.org/10.1016/j.accinf.2011.08.002" target="_blank" rel="noopener">Yigitbasioglu &amp; Velcu (2012), A Review of Dashboards in Performance Management</a></div>
+      </div></details>
+    </div>
+    <a class="next-stop" href="#ch-mirror">Final stop: The Mirror &#8594;</a>
+  </section>
+
+  <!-- ============ CHAPTER 6: THE MIRROR (CS 620) ============ -->
+  <section class="chapter reveal" id="ch-mirror">
+    <div class="chapter-head"><span class="stop">Stop 6 of 6 &middot; CS 620 Data Project</span><h2>The Mirror</h2>
+    <p>Predicting failure in a local-first home AI system, before it loses a pet alert or a stream. Old Dominion University, DASC / CS 620. Team: Pierce Gerard Castro and Clank (Muse). Client: Mortar.pg / Operation Tank. Every number below is from the project&rsquo;s own collected logs; nothing is a stock dataset.</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">144</div><div class="lbl">relay events parsed, dataset v1</div></div>
+      <div class="kpi"><div class="num">89</div><div class="lbl">of them were failures</div></div>
+      <div class="kpi"><div class="num">11<span style="font-size:1.1rem"> min</span></div><div class="lbl">the crash-loop window, Nov 24, 2026</div></div>
+      <div class="kpi"><div class="num">3 / 3</div><div class="lbl">relays passing probes by Nov 25, 2:17am</div></div>
+    </div>
+    <div class="verses">
+      <details class="verse"><summary>Verse: The research question</summary><div class="body">
+        Can messy, real-time Pilot and Home Assistant logs predict a relay failure, a Home Assistant disconnect, or camera drift over 5 minutes, early enough to act? The data is raw and self-collected: mixed timezones, duplicate drift checks, free-text errors, and gaps where Home Assistant simply was not there. In this dataset, missing data is not noise. Missing data is the signal.
+        <div class="why"><b>Why this verse is here:</b> it is the domain problem, stated before any chart, because design fails at the top level first and every level inside inherits the mistake. <a href="https://doi.org/10.1109/TVCG.2009.111" target="_blank" rel="noopener">Munzner (2009)</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: The night it broke</summary><div class="body">
+        <div class="timeline">
+          <div><span class="when">Nov 24, 2026 &middot; 8:49pm ET</span><br>All three Pilot services crash-loop at install: a permissions error on their config files, 42 service failures and 21 tracebacks in 11 minutes. HA events: 33 failures, the worst of the three services.</div>
+          <div><span class="when">Nov 24 &middot; 9:47pm ET</span><br>Home Assistant goes unreachable. The relay is built and pointed correctly; the upstream host at 192.168.0.200 is not answering. Relay OK, upstream down.</div>
+          <div><span class="when">Nov 25 &middot; 12:08am ET</span><br>Pilot-Drill&rsquo;s installer hangs at &ldquo;Loading essential drivers,&rdquo; the same hang as the first build. Cause found: the ISO was being read from the F: drive. Moved to C:, resolved.</div>
+          <div><span class="when">Nov 25 &middot; 2:17am ET</span><br>Recovery, proven by probes: comms 1.98 ms, HA 6.05 ms, file 1.23 ms, all PASS, file checksum matched. The robot&rsquo;s self-portrait, one night: broken, diagnosed, and back.</div>
+        </div>
+        <div class="why"><b>Why this verse is here:</b> an incident timeline is the oldest dashboard pattern there is, because it works: it controls information load and lets the reader drill from story to record. <a href="https://doi.org/10.1109/TVCG.2022.3209448" target="_blank" rel="noopener">Bach et al. (2023)</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: The models, honestly</summary><div class="body">
+        Target: will the next event for a service be a failure? Split by time, never shuffled, so the future cannot leak into training.
+        <table>
+          <tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>False alarm rate</th></tr>
+          <tr><td>Baseline rule (previous event failed)</td><td>0.583</td><td>0.667</td><td><b>0.622</b></td><td>0.455</td></tr>
+          <tr><td>Random forest</td><td>0.500</td><td>0.762</td><td>0.604</td><td>0.727</td></tr>
+          <tr><td>Logistic regression</td><td>0.368</td><td>0.333</td><td>0.350</td><td>0.545</td></tr>
+        </table>
+        <p style="margin-top:.6rem">The honest result: on one incident-saturated night of data, a one-line rule beats both trained models. The wider target (a failure within the next 5 events) saturates at 97.7% and cannot be trained at all. That is not a failed project; that is the finding. The dataset needs quiet weeks, not just one loud night, and the mirror needs more than one reflection.</p>
+        <div class="why"><b>Why this verse is here:</b> in a controlled experiment, the most feature-rich dashboard did not beat the sparsest on objective performance. More model is not more truth; this verse reports the simple result plainly, on purpose. <a href="https://doi.org/10.1016/j.ijhcs.2023.103121" target="_blank" rel="noopener">Hoffenson et al. (2023)</a></div>
+      </div></details>
+      <details class="verse"><summary>Verse: What success would even mean</summary><div class="body">
+        Success is not accuracy. Success is catching the next Nov 24 while it is still small, with few enough false alarms that Pierce still trusts the alert mid-stream. The ceiling is a house with no chores left. The floor, already in reach, is every reminder in one place. And the road ahead: Pilots in the next houses on the ladder, and a model trained at 910 Hanson tested on whether it can see a stranger&rsquo;s house, and itself, clearly.
+        <div class="why"><b>Why this verse is here:</b> every design study should end by winnowing and reflecting: cut to the core claim, then say what would change it. <a href="https://doi.org/10.1109/TVCG.2012.213" target="_blank" rel="noopener">Sedlmair, Meyer &amp; Munzner (2012), Design Study Methodology</a></div>
+      </div></details>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <p><span class="tag">Mortar.pg</span><span class="tag">Operation Tank</span><span class="tag">CS 620</span></p>
+  <p style="margin-top:.8rem">AutoEn<em class="purr">purr</em>tainment is the stream section of Mortar.pg. Pronounced auto-EN-purr-TAIN-ment. Logo: Kevin (left, white chest and paw) and Ekko (right, solid black), the stars of the house.</p>
+  <p style="margin-top:.5rem">Built by Pierce Gerard Castro and Clank for DASC / CS 620, Old Dominion University. Data: the project&rsquo;s own Pilot-C, Pilot-Drill, and Home Assistant logs, de-identified; no tenant names, no credentials, no camera images. References on each verse link to their DOI records.</p>
+</footer>
+
+<script>
+  // Starfield: a timeless sky behind a very present house.
+  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  let stars = [];
+  function size(){ cv.width = innerWidth; cv.height = innerHeight;
+    stars = Array.from({length: Math.min(190, innerWidth/7)}, () => ({
+      x: Math.random()*cv.width, y: Math.random()*cv.height,
+      r: Math.random()*1.3 + .3, p: Math.random()*Math.PI*2, s: .008 + Math.random()*.02 }));
+  }
+  size(); addEventListener('resize', size);
+  (function draw(){ ctx.clearRect(0,0,cv.width,cv.height);
+    for(const st of stars){ st.p += st.s; const a = .25 + Math.abs(Math.sin(st.p))*.65;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fillStyle = `rgba(180,240,232,${a})`; ctx.fill(); }
+    requestAnimationFrame(draw); })();
+
+  // Scroll reveal: chapters surface as you descend, like rooms in a house.
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
