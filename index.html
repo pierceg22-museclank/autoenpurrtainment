@@ -20,6 +20,9 @@
   body::before, body::after{content:""; position:fixed; left:0; right:0; height:20vh; z-index:50; pointer-events:none}
   body::before{top:0; background:linear-gradient(to bottom, var(--black) 0%, transparent 100%)}
   body::after{bottom:0; background:linear-gradient(to top, var(--black) 0%, transparent 100%)}
+  #toTour{position:fixed; right:1.1rem; bottom:1.1rem; z-index:60; padding:.6rem 1rem; border:1px solid var(--line); border-radius:999px; background:rgba(10,17,22,.88); color:var(--teal); font:600 .8rem/1 "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .45s ease, transform .45s ease}
+  #toTour.show{opacity:1; transform:none; pointer-events:auto}
+  #toTour:hover{border-color:var(--teal); background:rgba(63,216,199,.12)}
   a{color:var(--teal)}
   em.purr{color:var(--teal); font-style:italic}
 
@@ -306,6 +309,12 @@
   // Scroll fades: chapters fade in as they arrive and back out as they leave, both directions.
   const io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); }), {threshold:.08, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<button id="toTour" type="button" aria-label="Back to the tour contents">&#8593; The Tour</button>
+<script>
+  const toTour = document.getElementById('toTour');
+  addEventListener('scroll', () => { toTour.classList.toggle('show', scrollY > innerHeight * .6); }, {passive:true});
+  toTour.addEventListener('click', () => { document.getElementById('tour').scrollIntoView({behavior:'smooth'}); });
 </script>
 </body>
 </html>
