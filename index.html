@@ -17,16 +17,16 @@
   body{background:var(--black); color:var(--white); font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height:1.6; overflow-x:hidden}
   #stars{position:fixed; inset:0; z-index:0; pointer-events:none}
   main, footer{position:relative; z-index:1}
+  body::before, body::after{content:""; position:fixed; left:0; right:0; height:20vh; z-index:50; pointer-events:none}
+  body::before{top:0; background:linear-gradient(to bottom, var(--black) 0%, transparent 100%)}
+  body::after{bottom:0; background:linear-gradient(to top, var(--black) 0%, transparent 100%)}
   a{color:var(--teal)}
   em.purr{color:var(--teal); font-style:italic}
 
   /* ---------- Landing ---------- */
   .landing{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1rem;
     background:radial-gradient(ellipse at 50% 38%, rgba(63,216,199,.10), transparent 55%)}
-  .landing img{width:min(880px,92vw); height:auto; filter:drop-shadow(0 0 34px rgba(63,216,199,.22)); animation:logoIn 1.6s ease-out both, logoBreathe 7s ease-in-out 1.6s infinite}
-  @keyframes logoIn{from{opacity:0}to{opacity:1}}
-  @keyframes logoBreathe{0%,100%{opacity:1}50%{opacity:.8}}
-  @media (prefers-reduced-motion: reduce){.landing img{animation:none}}
+  .landing img{width:min(880px,92vw); height:auto; filter:drop-shadow(0 0 34px rgba(63,216,199,.22))}
   .landing .verbiage{margin-top:1.6rem; font-size:clamp(1.15rem,2.6vw,1.7rem); font-weight:600; letter-spacing:.01em}
   .landing .verbiage em{color:var(--teal)}
   .landing .sub{margin-top:.55rem; color:var(--muted); max-width:640px; font-size:clamp(.95rem,2vw,1.08rem)}
