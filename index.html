@@ -29,6 +29,12 @@
   .landing img{width:min(880px,92vw); height:auto; filter:drop-shadow(0 0 34px rgba(63,216,199,.22)); animation:logoIn 1.6s ease-out both}
   @keyframes logoIn{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion: reduce){.landing img{animation:none}}
+  .landing .verbiage, .landing .sub, .landing .scroll-cue{animation:fadeUp 1.1s ease-out both}
+  .landing .verbiage{animation-delay:.35s}
+  .landing .sub{animation-delay:.6s}
+  .landing .scroll-cue{animation:fadeUp 1.1s ease-out .9s both, bob 2.2s ease-in-out 2s infinite}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){.landing .verbiage, .landing .sub, .landing .scroll-cue{animation:none}}
   .landing .verbiage{margin-top:1.6rem; font-size:clamp(1.15rem,2.6vw,1.7rem); font-weight:600; letter-spacing:.01em}
   .landing .verbiage em{color:var(--teal)}
   .landing .sub{margin-top:.55rem; color:var(--muted); max-width:640px; font-size:clamp(.95rem,2vw,1.08rem)}
@@ -297,8 +303,8 @@
       ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fillStyle = `rgba(180,240,232,${a})`; ctx.fill(); }
     requestAnimationFrame(draw); })();
 
-  // Scroll reveal: chapters surface as you descend, like rooms in a house.
-  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.08});
+  // Scroll fades: chapters fade in as they arrive and back out as they leave, both directions.
+  const io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); }), {threshold:.08, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
