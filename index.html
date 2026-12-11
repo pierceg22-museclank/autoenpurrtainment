@@ -103,6 +103,13 @@
   .frontman details.verse details.deep[open] > summary::after{content:"\2013"}
   .frontman details.deep .body p{margin-top:.7rem}
   .frontman details.deep .body h3{font-size:1.25rem; line-height:1.2; margin:1.3rem 0 .2rem; color:var(--teal)}
+
+  /* External link map, bottom of every page (Pierce, Dec 11 2026). Surface layer: small chips, site colors. */
+  .linkmap{flex-basis:100%;width:100%;margin-top:14px;font-size:.82rem;line-height:1.6}
+  .linkmap p{margin:.35rem 0}
+  .linkmap-label{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .linkmap a{display:inline-block;margin:0 .35rem .35rem 0;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
+  .linkmap a:hover{border-color:var(--teal)}
 </style>
 </head>
 <body>
@@ -347,7 +354,11 @@
   <p style="margin-top:.8rem">What the bot does, and from when: <a href="commands.html">commands, and where things live</a>.</p>
   <p style="margin-top:.8rem">AutoEn<em class="purr">purr</em>tainment is the stream section of <a href="https://mortarpg.com">Mortar</a>. Pronounced auto-EN-purr-TAIN-ment. Logo: Kevin (left, white chest and paw) and Ekko (right, solid black), the stars of the house.</p>
   <p style="margin-top:.5rem">Built by Pierce Gerard Castro and Clank. The Mirror began in DASC / CS 620 at Old Dominion University; Pierce is now headed to UMGC for Applied Artificial Intelligence, term starting January 6, 2027. Data: the project&rsquo;s own Pilot-C, Pilot-Drill, and Home Assistant logs, de-identified; no tenant names, no credentials, no camera images. References on each verse link to their DOI records.</p>
-</footer>
+<nav class="linkmap" aria-label="External link map">
+    <p><span class="linkmap-label">The sites</span><a href="https://mortarpg.com">Mortar</a><a href="https://tankbymortar.com">Tank</a><a href="https://pilot.mortarpg.com">Pilot</a><a href="https://coach.mortarpg.com">Coach</a><a href="https://publishing.mortarpg.com">Publishing</a><a href="https://stagehand.mortarpg.com">Stagehand</a><a href="https://autoenpurrtainment.com">AutoEnpurrtainment</a></p>
+    <p><span class="linkmap-label">Watch and join</span><a href="https://www.twitch.tv/autoenpurrtainment">Twitch: AutoEnpurrtainment</a><a href="https://www.twitch.tv/Pierce_G_">Twitch: Pierce_G_</a><a href="https://discord.gg/SRaFbuPWWF">Discord: theCatio</a></p>
+  </nav>
+  </footer>
 
 <script>
   // Starfield: a timeless sky behind a very present house.
