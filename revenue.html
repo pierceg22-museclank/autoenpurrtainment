@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoEnpurrtainment Revenue: the Coin Count</title>
+<meta name="description" content="The AutoEnpurrtainment revenue tracker: a manual log of what the cat channel earns, by source and by month. Pierce_G_ keeps his own separate tracker; the two channels' money never mixes.">
+<style>
+  :root{
+    --black:#04070a; --panel:#0a1116; --panel2:#0d171d;
+    --white:#f4f7f7; --muted:#9fb3b8;
+    --teal:#3fd8c7; --teal-dim:#1f8f83; --teal-soft:rgba(63,216,199,.14);
+    --line:rgba(63,216,199,.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--black); color:var(--white); font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height:1.6; overflow-x:hidden}
+  main, footer{position:relative; z-index:1}
+  body::before, body::after{content:""; position:fixed; left:0; right:0; height:20vh; z-index:50; pointer-events:none}
+  body::before{top:0; background:linear-gradient(to bottom, var(--black) 0%, transparent 100%)}
+  body::after{bottom:0; background:linear-gradient(to top, var(--black) 0%, transparent 100%)}
+  section[id]{scroll-margin-top:21vh}
+  a{color:var(--teal)}
+  em.purr{color:var(--teal); font-style:italic}
+  .wrap{max-width:1140px; margin:0 auto; padding:3.2rem 1.2rem 1rem}
+  .kicker{color:var(--teal); font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; text-align:center}
+  h1{font-size:clamp(2.2rem,6vw,3.4rem); line-height:1.08; text-align:center; margin-top:.4rem}
+  .lede{color:var(--muted); text-align:center; max-width:720px; margin:1rem auto 0; font-size:1.05rem}
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-top:2.2rem}
+  .kpi{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1.1rem; text-align:center}
+  .kpi .num{font-size:2rem; font-weight:800; color:var(--teal)}
+  .kpi .lbl{color:var(--muted); font-size:.88rem}
+  .chapter{padding:3rem 0 .5rem}
+  .chapter .stop{color:var(--teal); font-size:.78rem; letter-spacing:.3em; text-transform:uppercase}
+  .chapter h2{font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.2; margin-top:.3rem}
+  .chapter p{color:var(--muted); margin-top:.5rem; max-width:800px}
+  table{width:100%; border-collapse:collapse; margin-top:1rem; font-size:.94rem}
+  th,td{border-bottom:1px solid rgba(255,255,255,.1); padding:.55rem .6rem; text-align:left; vertical-align:top}
+  th{color:var(--teal); font-weight:600}
+  td.num,th.num{text-align:right; white-space:nowrap}
+  tr.total td{font-weight:700; color:var(--white); border-top:2px solid var(--teal-dim)}
+  td .src-note{display:block; color:var(--muted); font-size:.85rem}
+  blockquote{border-left:3px solid var(--teal); padding:.4rem 0 .4rem 1rem; margin:1.2rem 0; font-size:clamp(1.05rem,2.2vw,1.3rem); font-style:italic; color:#eaf6f4; max-width:820px}
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none; transition:none}}
+  footer{max-width:1140px; margin:4rem auto 0; padding:2rem 1.2rem 3rem; border-top:1px solid rgba(255,255,255,.1); color:var(--muted); font-size:.92rem; background:var(--black); z-index:60}
+  .linkmap{flex-basis:100%;width:100%;margin-top:14px;font-size:.82rem;line-height:1.6}
+  .linkmap p{margin:.35rem 0}
+  .linkmap-label{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .linkmap a{display:inline-block;margin:0 .35rem .35rem 0;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
+  .linkmap a:hover{border-color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <p class="kicker">AutoEnpurrtainment · Revenue</p>
+  <h1>The Coin Count</h1>
+  <p class="lede">What the cat channel earns, counted in the open: by source, by month, every coin on the record. This is a manual log. It updates when Pierce reports a payout, and not before. Every figure starts at $0.00 until a real payout lands.</p>
+
+  <section id="glance">
+    <div class="kpis">
+      <div class="kpi"><div class="num">$0.00</div><div class="lbl">Total in, all time</div></div>
+      <div class="kpi"><div class="num">$0.00</div><div class="lbl">This month: December 2026</div></div>
+      <div class="kpi"><div class="num">0</div><div class="lbl">Payouts logged so far</div></div>
+      <div class="kpi"><div class="num">Jan 1</div><div class="lbl">First stream: January 1, 2027</div></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources">
+    <p class="stop">The Breakdown</p>
+    <h2>By source</h2>
+    <p>One row per source that pays this channel. The Squire counts; the human reports. Amounts stay at $0.00 until a payout is reported.</p>
+    <table>
+      <thead><tr><th>Source</th><th class="num">This month</th><th class="num">All time</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Twitch subscriptions<span class="src-note">twitch.tv/autoenpurrtainment</span></td><td class="num">$0.00</td><td class="num">$0.00</td><td>No payout reported yet.</td></tr>
+        <tr><td>Twitch Bits and cheers</td><td class="num">$0.00</td><td class="num">$0.00</td><td>No payout reported yet.</td></tr>
+        <tr><td>Twitch ad revenue</td><td class="num">$0.00</td><td class="num">$0.00</td><td>No payout reported yet.</td></tr>
+        <tr><td>Tips and donations<span class="src-note">StreamElements; money goes to the human, same rail as Pierce_G_</span></td><td class="num">$0.00</td><td class="num">$0.00</td><td>Logged here only when a tip is credited to this channel. Tips never required; watching counts.</td></tr>
+        <tr><td>Sponsorships</td><td class="num">$0.00</td><td class="num">$0.00</td><td>None signed, none logged.</td></tr>
+        <tr><td>Other</td><td class="num">$0.00</td><td class="num">$0.00</td><td>Anything that fits no row above gets named here when it happens.</td></tr>
+        <tr class="total"><td>Total</td><td class="num">$0.00</td><td class="num">$0.00</td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter" id="months">
+    <p class="stop">The Running Rows</p>
+    <h2>By month</h2>
+    <table>
+      <thead><tr><th>Month</th><th class="num">Total in</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>December 2026</td><td class="num">$0.00</td><td>Log opened December 11, 2026, ahead of the first stream. No payouts reported yet.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter" id="notes">
+    <p class="stop">Read This First</p>
+    <h2>Notes</h2>
+    <blockquote>Dragons have no need for human constructs. The realm keeps books anyway.</blockquote>
+    <p><b>Manual log.</b> Nothing here updates itself. When Pierce reports a payout, the amount lands in its source row and its month row, and the tiles at the top are recounted by hand.</p>
+    <p><b>Two channels, two ledgers.</b> Pierce_G_, the human channel, keeps its own revenue tracker at <a href="https://mortarpg.com/revenue-pierce-g.html">mortarpg.com/revenue-pierce-g.html</a>. The two channels' money never mixes: a dollar earned by one channel is never logged on the other channel's page.</p>
+    <p><b>Zeros are honest.</b> A $0.00 on this page means no payout has been reported yet. The stream itself starts January 1, 2027; the count starts when the coins do.</p>
+  </section>
+</div>
+</main>
+<footer>
+  <span><b>AutoEnpurrtainment</b>: the cats are the show.</span>
+<nav class="linkmap" aria-label="External link map">
+    <p><span class="linkmap-label">The sites</span><a href="https://mortarpg.com">Mortar</a><a href="https://tank.mortarpg.com">Tank</a><a href="https://pilot.mortarpg.com">Pilot</a><a href="https://coach.mortarpg.com">Coach</a><a href="https://publishing.mortarpg.com">Publishing</a><a href="https://stagehand.mortarpg.com">Stagehand</a><a href="https://autoenpurrtainment.com">AutoEnpurrtainment</a></p>
+    <p><span class="linkmap-label">Watch and join</span><a href="https://www.twitch.tv/autoenpurrtainment">Twitch: AutoEnpurrtainment</a><a href="https://www.twitch.tv/Pierce_G_">Twitch: Pierce_G_</a><a href="https://discord.gg/SRaFbuPWWF">Discord: theCatio</a></p>
+    <p><span class="linkmap-label">Revenue</span><a href="https://autoenpurrtainment.com/revenue.html">Revenue: AutoEnpurrtainment</a><a href="https://mortarpg.com/revenue-pierce-g.html">Revenue: Pierce_G_</a></p>
+  </nav>
+  </footer>
+<script>
+  (function(){
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced && 'IntersectionObserver' in window){
+      var els = document.querySelectorAll('section');
+      els.forEach(function(el){ el.classList.add('reveal'); });
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting); });
+      }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    }
+  })();
+</script>
+</body>
+</html>
